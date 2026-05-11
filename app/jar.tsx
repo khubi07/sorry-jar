@@ -1,18 +1,20 @@
-
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-    Modal,
-    Pressable,
-    ScrollView,
-    Text,
-    TextInput,
-    View,
+  Alert,
+  Modal,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+  Share,
 } from "react-native";
 import Animated, {
-    useAnimatedStyle,
-    useSharedValue,
-    withTiming,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
 } from "react-native-reanimated";
 
 
@@ -39,6 +41,57 @@ export default function JarScreen() {
         height: `${fillHeight.value}%`,
       };
     });
+
+    useEffect(() => {
+      saveChits();
+    }, [chits]);
+
+    useEffect(() => {
+      loadChits();
+    }, []);
+
+    const saveChits = async () => {
+      try {
+        await AsyncStorage.setItem(
+          "SORRY_CHITS",
+          JSON.stringify(chits)
+        );
+      } catch (error) {
+        console.log("Error saving chits", error);
+      }
+    };
+
+    const loadChits = async () => {
+      try {
+        const savedChits = await AsyncStorage.getItem(
+          "SORRY_CHITS"
+        );
+
+        if (savedChits !== null) {
+          setChits(JSON.parse(savedChits));
+
+          fillHeight.value = Math.min(
+            JSON.parse(savedChits).length * 10,
+            100
+          );
+        }
+      } catch (error) {
+        console.log("Error loading chits", error);
+      }
+    };
+
+    const shareJar = async () => {
+      try {
+        await Share.share({
+          message:
+            `🫙 Apology Jar\n\n` +
+            `Current Apology Count: ${chits.length}\n\n` +
+            `Can you survive the jar? 👀`,
+        });
+      } catch (error) {
+        console.log("Error sharing", error);
+      }
+    };
   return (
     <ScrollView
       style={{
@@ -288,6 +341,29 @@ export default function JarScreen() {
         </Text>
       </Pressable>
 
+      <Pressable
+        onPress={shareJar}
+        style={{
+          marginTop: 16,
+          backgroundColor: "#FFF8E7",
+          paddingVertical: 16,
+          paddingHorizontal: 40,
+          borderRadius: 24,
+          borderWidth: 2,
+          borderColor: "#FFD54F",
+        }}
+      >
+        <Text
+          style={{
+            fontSize: 18,
+            fontWeight: "600",
+            color: "#5C4033",
+          }}
+        >
+          Share Jar 📤
+        </Text>
+      </Pressable>
+
       <Modal
         visible={modalVisible}
         animationType="slide"
@@ -363,6 +439,12 @@ export default function JarScreen() {
                       time: new Date().toLocaleString(),
                     },
                   ]);
+                  if (chits.length + 1 >= 30) {
+                    Alert.alert(
+                      "Jar Full! 🎉",
+                      "Time for Shopping 🛍️"
+                    );
+                  }
 
                   fillHeight.value = withTiming(
                     Math.min((chits.length + 1) * 10, 100),

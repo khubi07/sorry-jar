@@ -1,50 +1,138 @@
-# Welcome to your Expo app 👋
+# Apology Jar 🫙
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform React Native application that transforms apology tracking into an interactive and gamified experience.
 
-## Get started
+Sorry Jar allows users to create customizable apology jars, add apology chits with timestamps, track jar progression visually, and share jar progress through native device sharing.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+# Features
 
-2. Start the app
+* Interactive onboarding experience
+* Multi-screen navigation using Expo Router
+* Customizable apology milestone conditions
+* Animated chit submission flow
+* Dynamic jar fill progression system
+* Chit history tracking with timestamps
+* Persistent local storage using AsyncStorage
+* Native device sharing support
+* Responsive mobile-first UI
+* Cross-platform support (iOS, Android, Web)
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+# Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Technology	     Purpose
+React Native	   Mobile application framework
+Expo	            Dev environment andtooling
+TypeScript	      Type-safe development
+Expo Router	      File-based navigation
+React Native      Reanimated	UI animations
+AsyncStorage	   Local persistence
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+# Application Flow
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+Intro Screen
+   ↓
+Create Jar
+   ↓
+Jar Dashboard
+   ↓
+Create Chit
+   ↓
+Animated Jar Update
+   ↓
+Chit History + Progress Tracking
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+# Core Functionalities
 
-To learn more about developing your project with Expo, look at the following resources:
+## Jar System
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Users can create and customize apology jars with milestone-based rewards.
 
-## Join the community
+Example:
 
-Join our community of developers creating universal apps.
+* 10 apologies → Movie
+* 20 apologies → Dinner
+* 30 apologies → Shopping
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Chit Management
+
+Each apology chit stores:
+
+* apology reason
+* timestamp
+* jar progression state
+
+## Persistent Storage
+
+Application state is stored locally using AsyncStorage to preserve jar data across sessions.
+
+## Sharing Support
+
+Users can share current jar progress using the native device share sheet.
+
+---
+
+# Installation
+
+## Clone Repository
+
+```bash
+git clone <your-repository-link>
+cd sorry-jar
+```
+
+## Install Dependencies
+
+```bash
+npm install
+```
+
+## Start Development Server
+
+```bash
+npx expo start
+```
+
+## Run Web Version
+
+```bash
+npx expo start --web
+```
+
+---
+
+# Future Improvements
+
+* Real-time shared jars
+* Push notification system
+* AI-powered apology pattern analysis
+* User authentication
+* Cloud synchronization
+* Advanced animations and micro-interactions
+
+---
+
+# Project Goal
+
+This project was built as a creative frontend-focused mobile application to explore:
+
+* mobile UI/UX design
+* React Native architecture
+* state management
+* animations
+* interactive product design
+* local persistence systems
+
+---
+
+# License
+
+This project is intended for educational and portfolio purposes.
