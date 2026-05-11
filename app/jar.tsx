@@ -1,3 +1,4 @@
+
 import { router } from "expo-router";
 import { useState } from "react";
 import {
@@ -18,15 +19,25 @@ import Animated, {
 export default function JarScreen() {
     const [modalVisible, setModalVisible] = useState(false);
     const [reason, setReason] = useState("");
+    const [chits, setChits] = useState<
+      { reason: string; time: string }[]
+    >([]);
     const chitY = useSharedValue(-300);
+    const fillHeight = useSharedValue(0);
     const chitStyle = useAnimatedStyle(() => {
-    return {
+      return {
         transform: [
-        {
+          {
             translateY: chitY.value,
-        },
+          },
         ],
-    };
+      };
+    });
+
+    const fillStyle = useAnimatedStyle(() => {
+      return {
+        height: `${fillHeight.value}%`,
+      };
     });
   return (
     <ScrollView
@@ -100,28 +111,45 @@ export default function JarScreen() {
       {/* Jar */}
       <View
         style={{
-          width: 220,
-          height: 280,
-          backgroundColor: "#FFF8E7",
-          borderRadius: 40,
-          borderWidth: 6,
-          borderColor: "#D9C7A0",
+          width: 230,
+          height: 300,
+
+          backgroundColor: "rgba(255,255,255,0.25)",
+
+          borderRadius: 50,
+
+          borderWidth: 5,
+          borderColor: "rgba(255,255,255,0.5)",
+
           justifyContent: "flex-end",
           alignItems: "center",
+
           overflow: "hidden",
-          marginBottom: 30,
+
+          marginBottom: 40,
+
+          shadowColor: "#000",
+          shadowOpacity: 0.12,
+          shadowRadius: 20,
+          shadowOffset: {
+            width: 0,
+            height: 8,
+          },
+
+          elevation: 8,
         }}
       >
-        {/* Jar Fill */}
-        <View
-          style={{
+        {/* Jar Fill */}   
+        <Animated.View
+        style={[
+          {
             width: "100%",
-            height: "35%",
             backgroundColor: "#FFD54F",
             opacity: 0.5,
-          }}
-        />
-
+          },
+          fillStyle,
+        ]}
+      />
         {/* Count */}
         <Text
           style={{
@@ -131,7 +159,7 @@ export default function JarScreen() {
             color: "#5C4033",
           }}
         >
-          7
+          {chits.length}
         </Text>
       </View>
 
@@ -174,9 +202,74 @@ export default function JarScreen() {
         ))}
       </View>
 
-      {/* Add Chit Button */}
+      <View
+        style={{
+          width: "100%",
+          backgroundColor: "#FFF8E7",
+          padding: 22,
+          borderRadius: 24,
+          marginBottom: 30,
+        }}
+      >
+        <Text
+          style={{
+            fontSize: 22,
+            fontWeight: "700",
+            color: "#5C4033",
+            marginBottom: 18,
+          }}
+        >
+          Chit History 📜
+        </Text>
+
+        {chits.length === 0 ? (
+          <Text
+            style={{
+              color: "#7A5C4D",
+            }}
+          >
+            No chits yet.
+          </Text>
+        ) : (
+          chits
+            .slice()
+            .reverse()
+            .map((item, index) => (
+              <View
+                key={index}
+                style={{
+                  backgroundColor: "#FFFFFF",
+                  padding: 16,
+                  borderRadius: 18,
+                  marginBottom: 14,
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: 16,
+                    color: "#5C4033",
+                    marginBottom: 8,
+                  }}
+                >
+                  {item.reason}
+                </Text>
+
+                <Text
+                  style={{
+                    fontSize: 13,
+                    color: "#9A8478",
+                  }}
+                >
+                  {item.time}
+                </Text>
+              </View>
+            ))
+        )}
+      </View>
+            
+
       <Pressable
-      onPress={() => setModalVisible(true)}
+        onPress={() => setModalVisible(true)}
         style={{
           backgroundColor: "#FFD54F",
           paddingVertical: 18,
@@ -236,7 +329,7 @@ export default function JarScreen() {
             </Text>
 
             <TextInput
-                placeholder="Why are you sorry?"
+                placeholder="Reason of being sorry?"
                 value={reason}
                 onChangeText={setReason}
                 multiline
@@ -261,17 +354,35 @@ export default function JarScreen() {
 
             <Pressable
                 onPress={() => {
-                setModalVisible(false);
+                  if (reason.trim() === "") return;
 
-                setTimeout(() => {
+                  setChits([
+                    ...chits,
+                    {
+                      reason,
+                      time: new Date().toLocaleString(),
+                    },
+                  ]);
+
+                  fillHeight.value = withTiming(
+                    Math.min((chits.length + 1) * 10, 100),
+                    {
+                      duration: 1200,
+                    }
+                  );
+                  setReason("");
+
+                  setModalVisible(false);
+
+                  setTimeout(() => {
                     chitY.value = withTiming(250, {
-                    duration: 2200,
+                      duration: 2200,
                     });
-                }, 250);
+                  }, 250);
 
-                setTimeout(() => {
+                  setTimeout(() => {
                     chitY.value = -300;
-                }, 3000);
+                  }, 3000);
                 }}
                 style={{
                 backgroundColor: "#FFD54F",
