@@ -2,7 +2,7 @@
 
 A cross-platform React Native application that transforms apology tracking into an interactive and gamified experience.
 
-Sorry Jar allows users to create customizable apology jars, add apology chits with timestamps, track jar progression visually, and share jar progress through native device sharing.
+Apology Jar allows users to create customizable apology jars, add apology chits with timestamps, track jar progression visually, and share jar progress through native device sharing.
 
 ---
 
@@ -23,13 +23,25 @@ Sorry Jar allows users to create customizable apology jars, add apology chits wi
 
 # Tech Stack
 
-Technology	     Purpose
-React Native	   Mobile application framework
-Expo	            Dev environment andtooling
-TypeScript	      Type-safe development
-Expo Router	      File-based navigation
-React Native      Reanimated	UI animations
-AsyncStorage	   Local persistence
+## Frontend
+- React Native
+- Expo
+- TypeScript
+
+## Navigation
+- Expo Router
+
+## Animations
+- React Native Reanimated
+
+## State & Persistence
+- React Hooks (useState, useEffect)
+- AsyncStorage
+
+## Platform Support
+- iOS
+- Android
+- Web
 ---
 
 # Application Flow
@@ -136,3 +148,13 @@ This project was built as a creative frontend-focused mobile application to expl
 # License
 
 This project is intended for educational and portfolio purposes.
+
+# Screenshots
+
+## Intro Screen
+
+![Intro](assets/screenshots/intro.png)
+
+## Jar Screen
+
+![Jar](assets/screenshots/jar-screen.png)
