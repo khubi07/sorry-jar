@@ -155,6 +155,14 @@ This project is intended for educational and portfolio purposes.
 
 ![Intro](assets/screenshots/intro.png)
 
-## Jar Screen
+## create Jar Screen
 
-![Jar](assets/screenshots/jar-screen.png)
+![create-Jar](assets/screenshots/createJar.png)
+
+## Apology jar Screen
+
+![Apology](assets/screenshots/jar.png)
+
+## chit Screen
+
+![chit](assets/screenshots/chit.png)
